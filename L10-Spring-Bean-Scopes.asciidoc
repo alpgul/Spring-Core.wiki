@@ -1,0 +1,39 @@
+Signleton Scope(default):Bean nesnesi sadece bir kere oluşturulur ve her sorgulamada bu nesne kullanılır.
+
+Prototype Scope :Signleton scope un tam tersidir.Her sorgulamada bean oluşşturulur.Oluşturulan bean 1kere kullanılır.
+
+Web Scopes: Request, Session, Global Session
+
+Request: Her HTTP isteği için yeni bir bean yaratılır.
+
+Session: HTTP Session başlaması ile oluşturulur ve session süresince değişmez. HTTP Session sona erince yok edilir.
+
+Global Session: Sadece Portlet uygulamaları için kullanılır. Portlet'lerin bir birleri ile bilgi paylaşımını sağlar. Web uygulamaları için kullanıldığı taktirde Seccion Scope görevi görür
+
+Use scope in spring xml
+
+ <bean id="customerService" class="com.mkyong.customer.services.CustomerService" 
+         scope="prototype"/>
+
+Use scope with annotation
+
+@Service
+
+@Scope("prototype")
+
+public class CustomerService 
+
+{
+
+	String message;
+	
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+}
+
+ <context:component-scan base-package="com.mkyong.customer" />
