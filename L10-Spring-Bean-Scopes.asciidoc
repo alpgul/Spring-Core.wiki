@@ -12,7 +12,7 @@ Global Session: Sadece Portlet uygulamaları için kullanılır. Portlet'lerin b
 
 Use scope in spring xml
 
- <bean id="customerService" class="com.mkyong.customer.services.CustomerService" 
+ <bean id="customerService" class="com.alpgul.customer.services.CustomerService" 
          scope="prototype"/>
 
 Use scope with annotation
@@ -36,4 +36,4 @@ public class CustomerService
 	}
 }
 
-And spring.xml add  <context:component-scan base-package="com.mkyong.customer" />
+And spring.xml add  <context:component-scan base-package="com.alpgul.customer" />
