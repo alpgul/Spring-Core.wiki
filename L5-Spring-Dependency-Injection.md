@@ -18,9 +18,13 @@ public class OutputHelper
 }
 
 `<bean id="OutputHelper" class="com.alpgul.output.OutputHelper">`
+
 		`<property name="outputGenerator">`
+
 			`<ref bean="CsvOutputGenerator" />`
+
 		`</property>`
+
 	`</bean>`
 
 `<bean id="CsvOutputGenerator" class="com.alpgul.output.impl.CsvOutputGenerator" />`
