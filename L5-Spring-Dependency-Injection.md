@@ -34,6 +34,6 @@ Constructor Injection
 
 	<bean id="OutputHelper" class="com.alpgul.output.OutputHelper">
 		<constructor-arg>
-			<bean class="com.alpgul.output.impl.CsvOutputGenerator" />
+			<bean class="com.alpgul.output.impl.CsvOutputGenerator" /> //or <ref bean="CsvOutputGenerator" />
 		</constructor-arg>
 	</bean>
