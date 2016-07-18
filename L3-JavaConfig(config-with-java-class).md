@@ -6,7 +6,7 @@ public interface HelloWorld {
  
 }
 
-import com.mkyong.hello.HelloWorld;
+
 
 public class HelloWorldImpl implements HelloWorld {
 
@@ -20,8 +20,6 @@ public class HelloWorldImpl implements HelloWorld {
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.mkyong.hello.HelloWorld;
-import com.mkyong.hello.impl.HelloWorldImpl;
 
 @Configuration
 public class AppConfig {
