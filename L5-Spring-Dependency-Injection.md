@@ -9,6 +9,7 @@ import com.alpgul.output.IOutputGenerator;
 
 public class OutputHelper
 {
+
 	IOutputGenerator outputGenerator;
 	
 	public void setOutputGenerator(IOutputGenerator outputGenerator){
