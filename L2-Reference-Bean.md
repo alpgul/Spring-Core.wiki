@@ -1,6 +1,7 @@
 
 
 public interface ihello{
+
 	public abstract void hi();
 }
 
