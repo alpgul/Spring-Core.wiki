@@ -1,0 +1,100 @@
+<bean id="PersonBean" class="com.alpgul.common.Person">
+		<property name="name" value="alpgul1" />
+		<property name="address" value="address 1" />
+		<property name="age" value="28" />
+	</bean>
+
+List: List<Object> lists
+
+<property name="lists">
+		<list>
+			<value>1</value>
+			<ref bean="PersonBean" />
+			<bean class="com.alpgul.common.Person">
+				<property name="name" value="alpgul" />
+				<property name="address" value="address" />
+				<property name="age" value="28" />
+			</bean>
+		</list>
+	</property>
+Output:
+
+lists=[
+1, 
+
+Person [address=address 1, age=28, name=alpgul1], 
+
+Person [address=address, age=28, name=alpgul]
+]
+
+Set:Set<Object> sets
+
+<property name="sets">
+		<set>
+			<value>1</value>
+			<ref bean="PersonBean" />
+			<bean class="com.alpgul.common.Person">
+				<property name="name" value="alpgul" />
+				<property name="address" value="address" />
+				<property name="age" value="28" />
+			</bean>
+		</set>
+	</property>
+
+Output:
+
+sets=[
+1, 
+Person [address=address 1, age=28, name=alpgul1], 
+Person [address=address, age=28, name=alpgul]]
+]
+
+Map:Map<Object, Object> maps
+
+<property name="maps">
+		<map>
+			<entry key="Key 1" value="1" />
+			<entry key="Key 2" value-ref="PersonBean" />
+			<entry key="Key 3">
+				<bean class="com.alpgul.common.Person">
+					<property name="name" value="alpgul" />
+					<property name="address" value="address" />
+					<property name="age" value="28" />
+				</bean>
+			</entry>
+		</map>
+	</property>
+
+Output:
+
+maps={
+key 1=1,
+key 2=Person [address=address 1, age=28, name=alpgul1], 
+key 3=Person [address=address, age=28, name=alpgul]
+}
+
+Properties: Properties pros
+
+<property name="pros">
+		<props>
+			<prop key="admin">admin@nospam.com</prop>
+			<prop key="support">support@nospam.com</prop>
+		</props>
+	</property>
+
+Output: pros={admin=admin@nospam.com, support=support@nospam.com}
+
+Example:
+
+private List<Object> lists; //value name lists
+	private Set<Object> sets; 
+private Map<Object, Object> maps;
+	private Properties pros;
+
+<bean id="CustomerBean" class="com.alpgul.common.Customer">
+
+<property name="value name"> <!-- value name=sets or maps or lists or pros -->
+
+<!-- <list> or <set> or <map> or <props> -->
+
+</bean>
