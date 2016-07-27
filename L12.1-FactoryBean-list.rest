@@ -1,0 +1,37 @@
+ListFactoryBean:List tipindeki veriyi ArrayList ve LinkedList olarak enjekte etmemize yarar.
+
+Exapmle:
+public class Customer 
+{
+	private List lists;
+}
+
+<bean id="CustomerBean" class="com.alpgul.common.Customer">
+		<property name="lists">
+			<bean class="org.springframework.beans.factory.config.ListFactoryBean">
+				<property name="targetListClass">
+					<value>java.util.ArrayList</value> <!-- java.util.ArrayList or java.util.LinkedList -->
+				</property>
+				<property name="sourceList">
+					<list>
+						<value>1</value>
+						<value>2</value>
+						<value>3</value>
+					</list>
+				</property>
+			</bean>
+		</property>
+	</bean>
+
+Alternatively;
+
+<bean id="CustomerBean" class="com.alpgul.common.Customer">
+		<property name="lists">
+			<util:list list-class="java.util.ArrayList"> <!-- java.util.ArrayList or java.util.LinkedList -->
+				<value>1</value>
+				<value>2</value>
+				<value>3</value>
+			</util:list>
+		</property>
+	</bean>
+Output: Customer [lists=[1, 2, 3]] Type=[class java.util.ArrayList]
