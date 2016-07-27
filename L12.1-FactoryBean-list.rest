@@ -35,3 +35,6 @@ Alternatively;
 		</property>
 	</bean>
 Output: Customer [lists=[1, 2, 3]] Type=[class java.util.ArrayList]
+
+Arraylist: https://www.cs.sfu.ca/~tamaras/arrays/img7.png
+Linkedlist: http://www.cs.usfca.edu/~srollins/courses/cs112-f08/web/notes/linkedlists/ll2.gif
