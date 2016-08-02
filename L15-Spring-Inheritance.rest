@@ -17,3 +17,15 @@ public class Customer {
 </bean>
 	
 Output: Customer [type=1, action=buy, Country=Turkey]
+
+Spring abstract kalıtım kullanımı
+
+<bean id="BaseCustomerTurkey" class="com.alpgul.common.Customer" abstract="true">
+		<property name="country" value="Turkey" />
+	</bean>
+
+	<bean id="CustomerBean" parent="BaseCustomerTurkey">
+                <property name="country" value="Japan" />
+		<property name="action" value="buy" />
+		<property name="type" value="1" />
+	</bean>
