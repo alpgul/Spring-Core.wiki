@@ -1,0 +1,29 @@
+Springde <property> tagı ile yapılan bağımlıkları kontrol eder yanlış tanımlama oldugunda UnsatisfiedDependencyException fırlatır. dependency-check tanımlanmazsa herhangi bir kontrol yapmaz
+
+simple – Basit tipteki (int, long,double…) ve koleksiyon tipindeki (map, list..) property taglarına  atama yapılmadıgında hata fırlatır, UnsatisfiedDependencyException adlı hatayı fırlatır.
+
+<bean id="CustomerBean" class="com.alpgul.common.Customer" 
+         dependency-check="simple">
+
+objects – nesne tipindeki property taglarına  atama yapılmadıgında hata fırlatır,UnsatisfiedDependencyException adlı hatayı fırlatır.
+
+	<bean id="CustomerBean" class="com.alpgul.common.Customer" 
+         dependency-check="objects">
+
+all – Herhangi property eksik tanımlandığında hata fırlatır(simple ve object birleşimi denebilir), UnsatisfiedDependencyException adlı hatayı fırlatır.
+
+<bean id="CustomerBean" class="com.alpgul.common.Customer" 
+         dependency-check="all">
+
+Global default dependency checking(Tüm beanlerin kontrolünü tanımlama)
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+	http://www.springframework.org/schema/beans/spring-beans-2.5.xsd" 
+	default-dependency-check="all"><beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+	http://www.springframework.org/schema/beans/spring-beans-2.5.xsd" 
+	 default-dependency-check="all">
+</beans>
