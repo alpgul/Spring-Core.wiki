@@ -61,4 +61,5 @@ public class App {
 	    System.out.println(obj);
 	}
 
+Output:
 Customer [item=Item [name=itemA, qty=10], itemName=itemA]
