@@ -7,6 +7,7 @@ L19da interface ile yaptığımız işlemi xml dosyasından da yapılabilir.
 	</bean>
 
 init-method: kurucu method tanımlama
+
 destroy-method: yokedici method tanımlama
 
 public class CustomerService
