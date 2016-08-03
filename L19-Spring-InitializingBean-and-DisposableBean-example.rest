@@ -1,0 +1,64 @@
+InitializingBean: Bean oluşturuldugunda ilk olarak çalışan metodu tanımlamamızı yarar.Ör. Veritabanı bağlantı açma için kullanılabılır
+DisposableBean : Bean yok oldugunda yani son metodu tanımlamamızı yapar.Veritabanı bağlantı kapatma için kullanılabılır
+
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.InitializingBean;
+
+public class CustomerService implements InitializingBean, DisposableBean
+{
+	String message;
+	
+	public String getMessage() {
+	  return message;
+	}
+
+	public void setMessage(String message) {
+	  this.message = message;
+	}
+	
+	public void afterPropertiesSet() throws Exception {
+	  System.out.println("Init method after properties are set : " + message);
+	}
+	
+	public void destroy() throws Exception {
+	  System.out.println("Spring Container is destroy! Customer clean up");
+	}
+	
+}
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+	http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+
+       <bean id="customerService" class="com.alpgul.customer.services.CustomerService">
+		<property name="message" value="i'm property message" />
+       </bean>
+		
+</beans>
+
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	ConfigurableApplicationContext context = 
+			new ClassPathXmlApplicationContext(new String[] {"Spring-Customer.xml"});
+	
+    	CustomerService cust = (CustomerService)context.getBean("customerService");
+    	
+    	System.out.println(cust);
+    	
+    	context.close();
+    }
+}
+
+Init method after properties are set : im property message
+
+com.alpgul.customer.services.CustomerService@47393f
+...
+INFO: Destroying singletons in org.springframework.beans.factory.
+support.DefaultListableBeanFactory@77158a: 
+
+defining beans [customerService]; root of factory hierarchy
+Spring Container is destroy! Customer clean up
