@@ -31,4 +31,5 @@ public class CustomerService
 
 	@PreDestroy: Yok olduğunda çalıcak method uzerinde tanımlanır.
 
-<context:annotation-config /> tagı eklenmelidir annotation kullanıldığı için.
+<context:annotation-config /> tagı veya 
+	<bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor" /> beani spring.xml dosyasına  eklenmelidir. Annotation kullanıldığı için.
