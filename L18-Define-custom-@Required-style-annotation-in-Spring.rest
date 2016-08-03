@@ -1,0 +1,45 @@
+Kendi annotation yazarak bağımlıkları kontrol ediyorsanız.Eğer projenizi springe taşıdığınızda bağımlılık kontrolünü
+
+ <bean 
+class="org.springframework.beans.factory.annotation.RequiredAnnotationBeanPostProcessor">
+	<property name="requiredAnnotationType" value="com.mkyong.common.Mandatory"/>
+</bean>
+
+beani ile bağımlılık kontrolünü devam edebilirsiniz @Required aynı gorevi gorur.
+
+import java.lang.annotation.ElementType;
+
+import java.lang.annotation.Retention;
+
+import java.lang.annotation.RetentionPolicy;
+
+import java.lang.annotation.Target;
+
+@Retention(RetentionPolicy.RUNTIME)
+
+@Target(ElementType.METHOD)
+
+public @interface Mandatory {
+}
+
+public class Customer 
+{
+	private Person person;
+
+	private int type;
+
+	private String action;
+	
+	@Mandatory
+	public void setPerson(Person person) {
+		this.person = person;
+	}
+	//getter and setter methods
+}
+
+Konfigurasyon spring.xml
+
+<bean 
+class="org.springframework.beans.factory.annotation.RequiredAnnotationBeanPostProcessor">
+	<property name="requiredAnnotationType" value="com.mkyong.common.Mandatory"/>
+</bean>
