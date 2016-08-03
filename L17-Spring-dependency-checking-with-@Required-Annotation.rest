@@ -1,0 +1,23 @@
+@Required: Annotation kullanarak bağımlılıkları kontrol etmek...
+
+import org.springframework.beans.factory.annotation.Required;
+
+public class Customer 
+{
+	private Person person;
+	private int type;
+	private String action;
+	
+	public Person getPerson() {
+		return person;
+	}
+	@Required //bağımlılığı kontrol etmek istediğimiz verinin setter metodunun ustune konur.
+	public void setPerson(Person person) {
+		this.person = person;
+	}
+}
+
+Konfigurasyon için 2 yol vardır spring.xml dosyasına  <context:annotation-config /> tagı eklenir
+
+veya 
+<bean class="org.springframework.beans.factory.annotation.RequiredAnnotationBeanPostProcessor"/> beani eklenirek @Required  kullanılır
