@@ -53,3 +53,5 @@ Spring EL in XML
 	<bean id="itemBean" class="com.mkyong.core.Item">
 		<property name="qtyOnHand" value="99" />
 	</bean>
+
+xml doesnt suport the "<" operator so we use "&lt" instead of that
