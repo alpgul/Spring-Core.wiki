@@ -1,0 +1,84 @@
+Spring EL in Annotation
+ import org.springframework.beans.factory.annotation.Value;
+
+ import org.springframework.stereotype.Component;
+
+ @Component("addressBean")
+public class Address {
+
+	 @Value("Enver Paşa Cad. No:32")
+	private String street;
+
+	 @Value("98700")
+	private int postcode;
+
+	 @Value("TR")
+	private String country;
+
+	public String getFullAddress(String prefix) {
+
+		return prefix + " : " + street + " " + postcode + " " + country;
+	}
+
+	//getter and setter methods
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+	@Override
+	public String toString() {
+		return "Address [street=" + street + ", postcode=" + postcode
+				+ ", country=" + country + "]";
+	}
+
+}
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+ @Component("customerBean")
+public class Customer {
+
+	 @Value("#{addressBean}")
+	private Address address;
+
+	 @Value("#{addressBean.country}")
+	private String country;
+
+	 @Value("#{addressBean.getFullAddress('alpgul')}") 
+ //Address sınıfına  addressBean refaransıyla ulaşıp getFullAddress metoduyla değer ataması yapılmıştır
+	private String fullAddress;
+
+	//getter and setter methods
+
+	 @Override
+	public String toString() {
+		return "Customer [address=" + address + "\n, country=" + country
+				+ "\n, fullAddress=" + fullAddress + "]";
+	}
+
+}
+
+Add to spring.xml: <context:component-scan base-package="com.alpgul.core" />
+
+Output:
+ Customer [address=Address [street=Enver Paşa Cad. No:32, postcode=98700, country=TR]
+, country=US
+, fullAddress=alpgul: Enver Paşa Cad. No:32 98700 TR]
+
+Spring EL in XML
+ <bean id="customerBean" class="com.alpgul.core.Customer">
+	<property name="address" value="#{addressBean}" /> <!- value değerleri annotation kullanımlarıyla aynı -->
+		<property name="country" value="#{addressBean.country}" />
+
+		<property name="fullAddress" value="#{addressBean.getFullAddress('alpgul')}" />
+	</bean>
+
+	<bean id="addressBean" class="com.alpgul.core.Address">
+		<property name="street" value="Enver Paşa Cad. No:32" />
+
+		<property name="postcode" value="98700" />
+
+		<property name="country" value="TR" />
+	</bean>
