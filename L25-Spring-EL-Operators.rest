@@ -1,0 +1,111 @@
+Spring EL in Annotation
+
+Spring Expression Language 3 farklı tipdeki operator kullanılmaktadır bunlar;
+ Relational operators: İlişkisel operatorler; eşittir(==, eq), eşit değil (!=, ne), daha az (<, lt), eşit veya daha az (<= , le),daha büyük (>, gt), ve eşit veya daha büyük (>=, ge) şeklinde ifade edilir.
+
+	@Value("#{1 == 1}") //true
+	private boolean testEqual;
+
+	@Value("#{1 != 1}") //false
+	private boolean testNotEqual;
+
+	@Value("#{1 < 1}") //false
+	private boolean testLessThan;
+
+	@Value("#{1 <= 1}") //true
+	private boolean testLessThanOrEqual;
+
+	@Value("#{1 > 1}") //false
+	private boolean testGreaterThan;
+
+	@Value("#{1 >= 1}") //true
+	private boolean testGreaterThanOrEqual;
+Logical operators:Mantıksal operatörler – ve, veya, ve değil (!).
+
+	@Value("#{numberBean.no == 999 and numberBean.no < 900}") //false
+	private boolean testAnd;
+
+	@Value("#{numberBean.no == 999 or numberBean.no < 900}") //true
+	private boolean testOr;
+
+	@Value("#{!(numberBean.no == 999)}") //false
+	private boolean testNot;
+Mathematical operators: Matematiksel işlemler toplama(+), çıkarma(-), çarpma(*), bölme(/), mod alma (%) ve üstlü sayılar (^).
+        @Value("#{1 + 1}") //2.0
+	private double testAdd;
+
+	@Value("#{'1' + '@' + '1'}") //testAddString: 1@1
+	private String testAddString;
+
+	@Value("#{1 - 1}") //0.0
+	private double testSubtraction;
+
+	@Value("#{1 * 1}") //1.0
+	private double testMultiplication;
+
+	@Value("#{10 / 2}") //5.0
+	private double testDivision;
+
+	@Value("#{10 % 10}") //0.0
+	private double testModulus ;
+
+	@Value("#{2 ^ 2}") //4.0
+	private double testExponentialPower;
+
+@Component("numberBean")
+ public class Number {
+
+	@Value("999")
+	private int no;
+
+	public int getNo() {
+		return no;
+	}
+
+	public void setNo(int no) {
+		this.no = no;
+	}
+
+}
+
+Spring EL in XML
+
+	<bean id="customerBean" class="com.mkyong.core.Customer">
+
+	 <property name="testEqual" value="#{1 == 1}" />
+
+	 <property name="testNotEqual" value="#{1 != 1}" />
+
+	 <property name="testLessThan" value="#{1 lt 1}" />
+
+	 <property name="testLessThanOrEqual" value="#{1 le 1}" />
+
+	 <property name="testGreaterThan" value="#{1 > 1}" />
+
+	 <property name="testGreaterThanOrEqual" value="#{1 >= 1}" />
+
+	  <property name="testAnd" value="#{numberBean.no == 999 and numberBean.no lt 900}" />
+
+	  <property name="testOr" value="#{numberBean.no == 999 or numberBean.no lt 900}" />
+
+	  <property name="testNot" value="#{!(numberBean.no == 999)}" />
+
+	  <property name="testAdd" value="#{1 + 1}" />
+
+	  <property name="testAddString" value="#{'1' + '@' + '1'}" />
+
+	  <property name="testSubtraction" value="#{1 - 1}" />
+
+	  <property name="testMultiplication" value="#{1 * 1}" />
+
+	  <property name="testDivision" value="#{10 / 2}" />
+
+	  <property name="testModulus" value="#{10 % 10}" />
+
+	  <property name="testExponentialPower" value="#{2 ^ 2}" />
+
+	</bean>
+
+	<bean id="numberBean" class="com.mkyong.core.Number">
+		<property name="no" value="999" />
+	</bean>
