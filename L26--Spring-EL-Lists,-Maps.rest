@@ -67,9 +67,9 @@ public class Test {
 
 }
 
-<bean id="customerBean" class="com.mkyong.core.Customer">
+<bean id="customerBean" class="com.alpgul.core.Customer">
 		<property name="mapA" value="#{testBean.map['MapA']}" />
 		<property name="list" value="#{testBean.list[0]}" />
 	</bean>
 
-	<bean id="testBean" class="com.mkyong.core.Test" />
+	<bean id="testBean" class="com.alpgul.core.Test" />
